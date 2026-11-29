@@ -1,6 +1,12 @@
 # Session handoff: dependency security and sharp responsive UI
 
-## 2026-11-29 TypeScript 7 and Oxlint (branch chore/ts7-oxlint, not merged)
+## 2026-11-29 merge of TypeScript 7 and Oxlint (rc code session, handed over from the aspiration)
+- Merged `chore/ts7-oxlint` (`c768769`) as `c8251f0` on `main`, pushed; CI on `c8251f0` green (all jobs including E2E) and "Notify Lernspiele site" succeeded (publish = that workflow on push to `main`). `main` had not moved, so no rebase was needed.
+- Gates in the main checkout: `npm ci`, build:engine, typecheck, lint, `oxlint --type-aware --type-check` (0), 130/130 unit tests, build, `npm run audit` (accepted deepmerge exception only), `npm audit` 0, osv-scanner clean, E2E 59/60 at load 34 on 4 cores, then the failing `tutorial-flow.spec.ts` alone 24/24 (`--repeat-each=2`) at load 2.
+- Load note: `tests/engine/solution-contract.test.ts` runs about 4 to 6 s against vitest's 5 s default, on `main` and on the branch alike, so it times out while sibling sessions load the machine. Not a regression; a candidate for an explicit test timeout.
+- Follow-ups are in `.agents/to-do.md` (type-aware rules, wrapper pointer bump, CI step name).
+
+## 2026-11-29 TypeScript 7 and Oxlint (branch chore/ts7-oxlint, merged as c8251f0)
 - Why: typescript-eslint 8.74 still declares `typescript >=4.8.4 <6.1.0`, and TypeScript 7 ships no classic compiler API. ESLint and typescript-eslint replaced by Oxlint 1.95 (`.oxlintrc.json`) with `oxlint-tsgolint` 7.0.2009 (`options.typeAware`); TypeScript 6.0.3 -> 7.0.2. Major upgrade: merge only with Peter's go (aspiration "Upgrade projects on an older TypeScript", 2026-11-29).
 - Rule set equals the former config: the 85 effective rules of `eslint:recommended` plus typescript-eslint `recommended` under their oxlint names (default `correctness` category off, so no new rules), `react/rules-of-hooks`, `react/exhaustive-deps` (warn), `react/only-export-components` (`allowConstantExport`), and the 14 React Compiler rules of `eslint-plugin-react-hooks` loaded through oxlint `jsPlugins` as `react-compiler/*` (same severities). Not ported: `no-dupe-args` and `no-octal` (the oxc parser rejects both in modules), react-refresh `allowCompoundComponents` (no oxlint option). Existing `eslint-disable` comments keep working. `eslint` stays in the tree only as the peer of `eslint-plugin-react-hooks`.
 - Oxlint with all default `correctness` rules on (including type-aware) reports 13 findings the old config never checked (4 no-base-to-string, 2 unbound-method, 2 no-floating-promises, await-thenable, restrict-template-expressions, no-duplicate-type-constituents, no-useless-empty-export, no-eval in the worker); a candidate follow-up.
