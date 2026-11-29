@@ -4,7 +4,8 @@
 - Merged `chore/ts7-oxlint` (`c768769`) as `c8251f0` on `main`, pushed; CI on `c8251f0` green (all jobs including E2E) and "Notify Lernspiele site" succeeded (publish = that workflow on push to `main`). `main` had not moved, so no rebase was needed.
 - Gates in the main checkout: `npm ci`, build:engine, typecheck, lint, `oxlint --type-aware --type-check` (0), 130/130 unit tests, build, `npm run audit` (accepted deepmerge exception only), `npm audit` 0, osv-scanner clean, E2E 59/60 at load 34 on 4 cores, then the failing `tutorial-flow.spec.ts` alone 24/24 (`--repeat-each=2`) at load 2.
 - Load note: `tests/engine/solution-contract.test.ts` runs about 4 to 6 s against vitest's 5 s default, on `main` and on the branch alike, so it times out while sibling sessions load the machine. Not a regression; a candidate for an explicit test timeout.
-- Follow-ups are in `.agents/to-do.md` (type-aware rules, wrapper pointer bump, CI step name).
+- Follow-ups are in `.agents/to-do.md` (type-aware rules, wrapper pointer bump, unit test timeout, CI step name). The wrapper session `Code: in-memoriam-pascal-android` was started on 2026-11-29 with the brief to bump `web/` to `873efe1` (no store upload); it reports to Peter. Tick that to-do once its push is on the remote.
+- Needs Peter: nothing for this upgrade.
 
 ## 2026-11-29 TypeScript 7 and Oxlint (branch chore/ts7-oxlint, merged as c8251f0)
 - Why: typescript-eslint 8.74 still declares `typescript >=4.8.4 <6.1.0`, and TypeScript 7 ships no classic compiler API. ESLint and typescript-eslint replaced by Oxlint 1.95 (`.oxlintrc.json`) with `oxlint-tsgolint` 7.0.2009 (`options.typeAware`); TypeScript 6.0.3 -> 7.0.2. Major upgrade: merge only with Peter's go (aspiration "Upgrade projects on an older TypeScript", 2026-11-29).
