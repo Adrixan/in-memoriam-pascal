@@ -4,7 +4,7 @@ An interactive Pascal programming tutorial web application with a retro 80s CRT 
 
 ![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue.svg)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript)
+![TypeScript](https://img.shields.io/badge/TypeScript-7.0-3178C6?logo=typescript)
 ![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite)
 [![CI](https://github.com/Adrixan/in-memoriam-pascal/actions/workflows/ci.yml/badge.svg)](https://github.com/Adrixan/in-memoriam-pascal/actions/workflows/ci.yml)
 
@@ -30,7 +30,7 @@ Screenshots will be added after the current UI and execution flow are finalized.
 | Category | Technology |
 |----------|------------|
 | **Framework** | React 19 |
-| **Language** | TypeScript 5.7 |
+| **Language** | TypeScript 7 (lint: Oxlint, type-aware via oxlint-tsgolint) |
 | **Build Tool** | Vite 6 |
 | **State Management** | Zustand 5 |
 | **Code Editor** | Monaco Editor |
