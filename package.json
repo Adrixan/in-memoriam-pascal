@@ -58,7 +58,7 @@
     "overrides": {
         "dompurify": "^3.4.17",
         "underscore": "^1.13.8",
-        "minimatch": "^11.0.3",
+        "minimatch": "^11.0.10",
         "glob": "^14.0.3"
     },
     "engines": {
