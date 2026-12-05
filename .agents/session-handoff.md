@@ -1,5 +1,11 @@
 # Session handoff: dependency security and sharp responsive UI
 
+## 2026-12-05 weekly security update (rc code session from repo-security-scanner)
+- cross-spawn 7.0.6 -> 7.1.2 (`npm update`, in range of eslint `^7.0.6`; GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f) and minimatch 11.0.9 -> 11.0.10 (override minimum `^11.0.3` -> `^11.0.10`; GHSA-3924-r96c-gp9w). Both dev/build-time only; the shipped bundle is unchanged.
+- Commit `443bbaf`, merge `8cc6002` on `main`, pushed; CI (incl. E2E) and "Notify Lernspiele site" green. Local gates: `npm ci`, typecheck, lint, type-aware Oxlint, 130 unit tests, build, `npm run audit`, `npm audit` 0, osv-scanner clean, E2E 60/60 at load 5.6.
+- deepmerge advisory GHSA-gcqx-w48m-w2h4 was withdrawn upstream (2026-11-16); exception kept as Peter's decision, removal proposed in `.agents/to-do.md`.
+- Report: `~/sync/ai/security-scan/2026-12-05/in-memoriam-pascal.md`. Needs Peter: only the deepmerge exception proposal.
+
 ## 2026-11-29 merge of TypeScript 7 and Oxlint (rc code session, handed over from the aspiration)
 - Merged `chore/ts7-oxlint` (`c768769`) as `c8251f0` on `main`, pushed; CI on `c8251f0` green (all jobs including E2E) and "Notify Lernspiele site" succeeded (publish = that workflow on push to `main`). `main` had not moved, so no rebase was needed.
 - Gates in the main checkout: `npm ci`, build:engine, typecheck, lint, `oxlint --type-aware --type-check` (0), 130/130 unit tests, build, `npm run audit` (accepted deepmerge exception only), `npm audit` 0, osv-scanner clean, E2E 59/60 at load 34 on 4 cores, then the failing `tutorial-flow.spec.ts` alone 24/24 (`--repeat-each=2`) at load 2.
