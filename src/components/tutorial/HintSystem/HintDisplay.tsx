@@ -25,10 +25,10 @@ function hintKind(hint: Hint): HintKind {
     return hint.type ?? (hint.level === 1 ? 'gentle' : hint.level === 2 ? 'specific' : 'detailed');
 }
 
-const HINT_STYLES: Record<HintKind, { borderColor: string; bgColor: string; icon: string }> = {
-    gentle: { borderColor: 'border-[var(--color-primary)]', bgColor: 'bg-[var(--crt-dark)]', icon: '💡' },
-    specific: { borderColor: 'border-[var(--color-secondary)]', bgColor: 'bg-[var(--crt-dark)]', icon: '🔍' },
-    detailed: { borderColor: 'border-yellow-500', bgColor: 'bg-[var(--crt-dark)]', icon: '📖' },
+const HINT_STYLES: Record<HintKind, { borderColor: string; bgColor: string }> = {
+    gentle: { borderColor: 'border-[var(--color-primary)]', bgColor: 'bg-[var(--crt-dark)]' },
+    specific: { borderColor: 'border-[var(--color-secondary)]', bgColor: 'bg-[var(--crt-dark)]' },
+    detailed: { borderColor: 'border-yellow-500', bgColor: 'bg-[var(--crt-dark)]' },
 };
 
 /**
@@ -62,9 +62,6 @@ function HintDisplay({ hint, animate = true, className = '' }: HintDisplayProps)
         >
             {/* Hint header */}
             <div className="flex items-center gap-2 mb-2">
-                <span className="text-lg" aria-hidden="true">
-                    {style.icon}
-                </span>
                 <span className="font-pixel text-xs text-[var(--color-text-muted)]">
                     {t('hints.levelLabel', { level: hint.level })}: {kindLabel}
                 </span>

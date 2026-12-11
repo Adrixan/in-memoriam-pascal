@@ -69,8 +69,8 @@
                 "description": "Schreibe und führe Pascal-Code direkt im Browser aus mit Syntaxhervorhebung."
             },
             "realtime": {
-                "title": "Echtzeit-Ausführung",
-                "description": "Sieh deinen Code sofort ausgeführt mit unserem integrierten Pascal-Interpreter."
+                "title": "Sofort ausführen",
+                "description": "Starte dein Programm und sieh die Ausgabe sofort."
             },
             "guided": {
                 "title": "Geführte Tutorials",
@@ -80,13 +80,9 @@
                 "title": "Fortschritt speichern",
                 "description": "Speichere deinen Fortschritt und mache jederzeit weiter."
             },
-            "multilang": {
-                "title": "Mehrsprachig",
-                "description": "Verfügbar in mehreren Sprachen für Lernende weltweit."
-            },
             "free": {
-                "title": "100% Kostenlos",
-                "description": "Open Source und kostenlos. Kein Account erforderlich."
+                "title": "Kostenlos",
+                "description": "Kostenlos nutzbar. Kein Konto nötig."
             }
         },
         "examples": {
@@ -98,12 +94,15 @@
                 "basic": "Grundlagen",
                 "algorithms": "Algorithmen",
                 "data-structures": "Datenstrukturen",
-                "file-io": "Datei-E/A"
+                "file-io": "Datei-E/A",
+                "control-structures": "Kontrollstrukturen",
+                "procedures-functions": "Prozeduren und Funktionen",
+                "strings": "Zeichenketten"
             }
         },
         "cta": {
             "title": "Bereit anzufangen?",
-            "description": "Beginne deine Reise in die Welt der Programmierung mit Pascal.",
+            "description": "Lektion 1 beginnt mit deinem ersten Programm.",
             "button": "Tutorial starten"
         },
         "about": {

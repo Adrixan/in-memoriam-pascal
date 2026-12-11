@@ -54,7 +54,7 @@ function LevelCard({
         </span>
     ) : isLocked ? (
         <span className="text-[var(--color-text-dim)]" aria-label="Locked">
-            [🔒]
+            [-]
         </span>
     ) : isActive ? (
         <span className="text-[var(--color-secondary)] terminal-glow-amber" aria-label="Current">

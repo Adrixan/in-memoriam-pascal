@@ -572,7 +572,7 @@ function TutorialPage(): ReactElement {
                                         : status === 'error'
                                             ? 'bg-red-500'
                                          : status === 'waiting'
-                                             ? t('common:status.waiting', 'Waiting for input...')
+                                             ? 'bg-yellow-500'
                                          : status === 'success'
                                                 ? 'bg-green-500'
                                                 : 'bg-gray-500'
@@ -584,6 +584,8 @@ function TutorialPage(): ReactElement {
                                         ? t('status.running', 'Running...')
                                         : status === 'error'
                                             ? t('status.error', 'Error')
+                                            : status === 'waiting'
+                                                ? t('status.waiting', 'Waiting for input...')
                                             : status === 'success'
                                                 ? t('status.success', 'Success')
                                                 : t('status.idle', 'Ready')}
