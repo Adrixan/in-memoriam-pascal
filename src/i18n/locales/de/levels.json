@@ -1,7 +1,7 @@
 {
     "level1": {
         "title": "Hello World",
-        "description": "Dein erstes Pascal-Programm – gib 'Hello World!' aus und beginne deine Reise in die Programmierung.",
+        "description": "Dein erstes Pascal-Programm: gib 'Hello World!' aus.",
         "objective1": "Die grundlegende Struktur eines Pascal-Programms verstehen",
         "objective2": "Die WriteLn-Prozedur zur Textausgabe verwenden",
         "objective3": "Das Programm mit 'end.' abschließen",
@@ -238,6 +238,14 @@
         "primeCheck": {
             "title": "Primzahl-Prüfung",
             "description": "Prüfe ob eine Zahl eine Primzahl ist."
+        },
+        "variablesAndTypes": {
+            "title": "Variablen und Datentypen",
+            "description": "Zeigt die Datentypen Integer, Real, Boolean, Char und String."
+        },
+        "ifElse": {
+            "title": "If-Else-Anweisung",
+            "description": "Zeigt Verzweigungen mit if-then-else."
         }
     }
 }

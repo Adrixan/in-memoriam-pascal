@@ -76,7 +76,6 @@ function HintButton({
                     variant={isFree ? 'secondary' : 'outline'}
                     onClick={handleClick}
                     disabled={isDisabled}
-                    icon={<span aria-hidden="true">💡</span>}
                 >
                     <span className="flex items-center gap-2">
                         <span>

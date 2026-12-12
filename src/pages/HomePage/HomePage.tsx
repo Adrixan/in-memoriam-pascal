@@ -57,11 +57,9 @@ function TypingAnimation({ text, speed, className }: Required<TypingEffectProps>
  * Feature Card Component
  */
 function FeatureCard({
-    icon,
     title,
     description
 }: {
-    icon: string;
     title: string;
     description: string;
 }): ReactElement {
@@ -71,9 +69,6 @@ function FeatureCard({
             hoverGlow
             className="p-6 h-full"
         >
-            <div className="text-4xl mb-4 font-terminal text-[var(--color-primary)] terminal-glow">
-                {icon}
-            </div>
             <h3 className="font-pixel text-sm text-[var(--color-primary)] mb-3">
                 {title}
             </h3>
@@ -168,7 +163,6 @@ function HomePage(): ReactElement {
                             <Link to="/tutorial/hello-world">
                                 <RetroButton
                                     variant="primary"
-                                    pulseGlow
                                     icon={<span aria-hidden="true">▶</span>}
                                 >
                                     {t('home.startLearning', 'Start Learning')}
@@ -206,7 +200,6 @@ function HomePage(): ReactElement {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
                         <FeatureCard
-                            icon="{'</>'}"
                             title={t('home.features.interactive.title', 'Interactive Editor')}
                             description={t(
                                 'home.features.interactive.description',
@@ -214,15 +207,13 @@ function HomePage(): ReactElement {
                             )}
                         />
                         <FeatureCard
-                            icon="[▶]"
-                            title={t('home.features.realtime.title', 'Real-time Execution')}
+                            title={t('home.features.realtime.title', 'Run at once')}
                             description={t(
                                 'home.features.realtime.description',
-                                'See your code execute instantly with our built-in Pascal interpreter.'
+                                'Run your program and see its output right away.'
                             )}
                         />
                         <FeatureCard
-                            icon="[?]"
                             title={t('home.features.guided.title', 'Guided Tutorials')}
                             description={t(
                                 'home.features.guided.description',
@@ -230,7 +221,6 @@ function HomePage(): ReactElement {
                             )}
                         />
                         <FeatureCard
-                            icon="[↻]"
                             title={t('home.features.progress.title', 'Track Progress')}
                             description={t(
                                 'home.features.progress.description',
@@ -238,19 +228,10 @@ function HomePage(): ReactElement {
                             )}
                         />
                         <FeatureCard
-                            icon="[🌐]"
-                            title={t('home.features.multilang.title', 'Multi-language')}
-                            description={t(
-                                'home.features.multilang.description',
-                                'Available in multiple languages for learners worldwide.'
-                            )}
-                        />
-                        <FeatureCard
-                            icon="[⚡]"
-                            title={t('home.features.free.title', '100% Free')}
+                            title={t('home.features.free.title', 'Free')}
                             description={t(
                                 'home.features.free.description',
-                                'Open source and free to use. No account required.'
+                                'Free to use. No account needed.'
                             )}
                         />
                     </div>
@@ -284,10 +265,10 @@ function HomePage(): ReactElement {
                                     className="p-4"
                                 >
                                     <h3 className="font-pixel text-sm text-[var(--color-primary)] mb-2">
-                                        {t(`levels.examples.${example.id}.title`, example.titleKey)}
+                                        {t(`levels:${example.titleKey}`)}
                                     </h3>
                                     <p className="font-terminal text-sm text-[var(--color-text-muted)] mb-4">
-                                        {t(`levels.examples.${example.id}.description`, example.descriptionKey)}
+                                        {t(`levels:${example.descriptionKey}`)}
                                     </p>
                                     <pre className="font-mono text-xs text-[var(--color-secondary)] bg-[var(--crt-black)] p-3 rounded overflow-x-auto max-h-32">
                                         <code>{example.code.split('\n').slice(0, 5).join('\n')}{example.code.split('\n').length > 5 ? '\n...' : ''}</code>
@@ -363,13 +344,12 @@ function HomePage(): ReactElement {
                     <p className="font-terminal text-xl text-[var(--color-text-muted)] mb-8 max-w-2xl mx-auto">
                         {t(
                             'home.cta.description',
-                            'Begin your journey into the world of programming with Pascal.'
+                            'Lesson 1 starts with your first program.'
                         )}
                     </p>
                     <Link to="/tutorial/hello-world">
                         <RetroButton
                             variant="primary"
-                            pulseGlow
                             icon={<span aria-hidden="true">→</span>}
                         >
                             {t('home.cta.button', 'Start Tutorial')}
