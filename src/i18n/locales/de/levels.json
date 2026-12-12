@@ -246,6 +246,70 @@
         "ifElse": {
             "title": "If-Else-Anweisung",
             "description": "Zeigt Verzweigungen mit if-then-else."
+        },
+        "caseStatement": {
+            "title": "Case-Anweisung",
+            "description": "Verzweige mit case in mehrere Fälle, auch mit Bereichen."
+        },
+        "forLoop": {
+            "title": "For-Schleife",
+            "description": "Zähle mit for aufwärts und abwärts."
+        },
+        "whileLoop": {
+            "title": "While-Schleife",
+            "description": "Wiederhole Anweisungen, solange eine Bedingung gilt."
+        },
+        "repeatUntil": {
+            "title": "Repeat-Until-Schleife",
+            "description": "Die Schleife läuft mindestens einmal, dann wird die Bedingung geprüft."
+        },
+        "simpleProcedure": {
+            "title": "Einfache Prozedur",
+            "description": "Lege eine Prozedur an und rufe sie auf."
+        },
+        "procedureWithParams": {
+            "title": "Prozedur mit Parametern",
+            "description": "Übergib Werte an eine Prozedur und nutze lokale Variablen."
+        },
+        "functionBasics": {
+            "title": "Funktionen",
+            "description": "Schreibe Funktionen, die einen Wert zurückgeben."
+        },
+        "recursiveFunction": {
+            "title": "Rekursive Funktion",
+            "description": "Berechne die Fakultät mit einer Funktion, die sich selbst aufruft."
+        },
+        "varParameter": {
+            "title": "VAR-Parameter",
+            "description": "Mit VAR-Parametern ändert eine Prozedur die übergebenen Variablen."
+        },
+        "arrayBasics": {
+            "title": "Arrays",
+            "description": "Lege ein Array an und greife auf seine Elemente zu."
+        },
+        "arrayOfRecords": {
+            "title": "Array aus Records",
+            "description": "Speichere mehrere Records in einem Array."
+        },
+        "stringBasics": {
+            "title": "Zeichenketten",
+            "description": "Grundlegende Arbeit mit Strings."
+        },
+        "stringManipulation": {
+            "title": "Zeichenketten bearbeiten",
+            "description": "Teile, verbinde und durchsuche Strings."
+        },
+        "linearSearch": {
+            "title": "Lineare Suche",
+            "description": "Suche ein Element, indem du das Array von vorne durchgehst."
+        },
+        "binarySearch": {
+            "title": "Binäre Suche",
+            "description": "Finde ein Element in einem sortierten Array durch Halbieren."
+        },
+        "selectionSort": {
+            "title": "Selection Sort",
+            "description": "Sortiere ein Array, indem du jeweils das kleinste Element nach vorne holst."
         }
     }
 }

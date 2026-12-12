@@ -5,11 +5,13 @@
 import { Suspense, lazy, Component, type ReactNode, type ErrorInfo } from 'react';
 import { HashRouter, Routes, Route } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import i18n from '@/i18n';
 
 // Lazy load pages for code splitting
 const HomePage = lazy(() => import('@/pages/HomePage'));
 const TutorialPage = lazy(() => import('@/pages/TutorialPage'));
 const EditorPage = lazy(() => import('@/pages/EditorPage'));
+const ExamplesPage = lazy(() => import('@/pages/ExamplesPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
 // Layout components
@@ -63,13 +65,13 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
                 <div className="flex items-center justify-center min-h-screen p-4">
                     <div className="text-center">
                         <h1 className="text-2xl font-bold text-[var(--retro-amber)] mb-4">
-                            Something went wrong
+                            {i18n.t('common:errorPage.title')}
                         </h1>
                         <p className="text-[var(--color-text-muted)] mb-4">
-                            Please refresh the page to try again.
+                            {i18n.t('common:errorPage.description')}
                         </p>
                         <details className="text-left text-sm text-[var(--color-text-muted)] bg-gray-900 p-4 rounded max-w-2xl overflow-auto">
-                            <summary className="cursor-pointer font-bold mb-2">Error Details</summary>
+                            <summary className="cursor-pointer font-bold mb-2">{i18n.t('common:errorPage.details')}</summary>
                             <pre className="whitespace-pre-wrap">{this.state.error?.message}</pre>
                             <pre className="whitespace-pre-wrap mt-2 text-xs">{this.state.error?.stack}</pre>
                         </details>
@@ -91,6 +93,7 @@ function App() {
                         <Routes>
                             <Route path="/" element={<HomePage />} />
                             <Route path="/editor" element={<EditorPage />} />
+                            <Route path="/examples" element={<ExamplesPage />} />
                             <Route path="/tutorial/:levelId" element={<TutorialPage />} />
                             <Route path="*" element={<NotFoundPage />} />
                         </Routes>

@@ -120,23 +120,12 @@ export function OutputWindow({
             aria-live="polite"
             aria-atomic="false"
         >
-            {/* Terminal header */}
-            <div
-                className="flex items-center gap-2 px-3 py-2 bg-[var(--color-surface)] border-b border-[var(--color-border)] rounded-t"
-                role="presentation"
-            >
-                {/* Title */}
-                <span className="text-sm text-[var(--color-text-muted)] font-mono">
-                    {t('editor.output', 'Output')}
-                </span>
-            </div>
-
             {/* Output content */}
             <div
                 ref={outputRef}
-                className="output-content h-[calc(100%-40px)] overflow-auto p-3 bg-[var(--terminal-bg)] font-mono text-sm"
+                className="output-content h-full overflow-auto p-3 bg-[var(--terminal-bg)] font-mono text-sm"
                 role="log"
-                aria-label="Output content"
+                aria-label={t('editor.outputContent')}
                 tabIndex={0}
             >
                 {/* Empty state */}
@@ -167,9 +156,9 @@ export function OutputWindow({
                     <div
                         className="output-line text-red-500 mt-2 pt-2 border-t border-red-500/30"
                         role="alert"
-                        aria-label="Error message"
+                        aria-label={t('editor.errorMessage')}
                     >
-                        <span className="font-bold">Error: </span>
+                        <span className="font-bold">{t('editor.errorLabel')} </span>
                         <span className="terminal-glow">{error}</span>
                     </div>
                 )}
@@ -183,7 +172,7 @@ export function OutputWindow({
                             handleInputSubmit();
                         }}
                         role="form"
-                        aria-label="Program input form"
+                        aria-label={t('editor.inputLabel')}
                     >
                         <span className="text-[var(--retro-green)] animate-pulse" aria-hidden="true">&gt;</span>
                         <label htmlFor="program-input" className="sr-only">

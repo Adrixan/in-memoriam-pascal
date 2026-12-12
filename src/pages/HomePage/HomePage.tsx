@@ -13,7 +13,8 @@ import { type ReactElement, useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
 import { RetroButton, RetroPanel } from '@/components/common';
-import { codeExamples } from '@/data/examples';
+import { codeExamples, type CodeExample } from '@/data/examples';
+import { openExample } from '@/lib/openExample';
 
 interface TypingEffectProps {
     text: string;
@@ -54,9 +55,9 @@ function TypingAnimation({ text, speed, className }: Required<TypingEffectProps>
 }
 
 /**
- * Feature Card Component
+ * One feature as a row of the feature list
  */
-function FeatureCard({
+function FeatureItem({
     title,
     description
 }: {
@@ -64,18 +65,14 @@ function FeatureCard({
     description: string;
 }): ReactElement {
     return (
-        <RetroPanel
-            variant="default"
-            hoverGlow
-            className="p-6 h-full"
-        >
-            <h3 className="font-pixel text-sm text-[var(--color-primary)] mb-3">
+        <div className="py-4 md:grid md:grid-cols-[16rem_1fr] md:gap-8">
+            <dt className="font-pixel text-sm text-[var(--color-primary)] mb-2 md:mb-0 md:pt-1">
                 {title}
-            </h3>
-            <p className="font-terminal text-lg text-[var(--color-text-muted)]">
+            </dt>
+            <dd className="font-terminal text-lg text-[var(--color-text-muted)] m-0">
                 {description}
-            </p>
-        </RetroPanel>
+            </dd>
+        </div>
     );
 }
 
@@ -88,10 +85,10 @@ function HomePage(): ReactElement {
         setTimeout(() => setShowSubtitle(true), 500);
     }, []);
 
-    const handleRunExample = useCallback((code: string) => {
-        // Navigate to tutorial with example code pre-loaded
-        // For now, navigate to first tutorial level
-        navigate('/tutorial/hello-world', { state: { code } });
+    // Opens the example in the free editor and runs it there.
+    const handleRunExample = useCallback((example: CodeExample) => {
+        openExample(example, true);
+        navigate('/editor');
     }, [navigate]);
 
     useEffect(() => {
@@ -198,43 +195,43 @@ function HomePage(): ReactElement {
                         {t('home.features.title', 'Features')}
                     </h2>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-                        <FeatureCard
+                    <dl className="max-w-4xl mx-auto divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+                        <FeatureItem
                             title={t('home.features.interactive.title', 'Interactive Editor')}
                             description={t(
                                 'home.features.interactive.description',
                                 'Write and run Pascal code directly in your browser with syntax highlighting.'
                             )}
                         />
-                        <FeatureCard
+                        <FeatureItem
                             title={t('home.features.realtime.title', 'Run at once')}
                             description={t(
                                 'home.features.realtime.description',
                                 'Run your program and see its output right away.'
                             )}
                         />
-                        <FeatureCard
+                        <FeatureItem
                             title={t('home.features.guided.title', 'Guided Tutorials')}
                             description={t(
                                 'home.features.guided.description',
                                 'Learn step-by-step with structured lessons designed for beginners.'
                             )}
                         />
-                        <FeatureCard
+                        <FeatureItem
                             title={t('home.features.progress.title', 'Track Progress')}
                             description={t(
                                 'home.features.progress.description',
                                 'Save your progress and pick up where you left off anytime.'
                             )}
                         />
-                        <FeatureCard
+                        <FeatureItem
                             title={t('home.features.free.title', 'Free')}
                             description={t(
                                 'home.features.free.description',
                                 'Free to use. No account needed.'
                             )}
                         />
-                    </div>
+                    </dl>
                 </div>
             </section>
 
@@ -279,7 +276,7 @@ function HomePage(): ReactElement {
                                         </span>
                                         <RetroButton
                                             variant="outline"
-                                            onClick={() => handleRunExample(example.code)}
+                                            onClick={() => handleRunExample(example)}
                                             className="text-sm py-1 px-3"
                                         >
                                             {t('home.examples.runExample', 'Run')}
@@ -290,7 +287,7 @@ function HomePage(): ReactElement {
                         </div>
 
                         <div className="text-center">
-                            <Link to="/tutorial/hello-world">
+                            <Link to="/examples">
                                 <RetroButton variant="primary">
                                     {t('home.examples.viewAll', 'View All Examples')}
                                 </RetroButton>

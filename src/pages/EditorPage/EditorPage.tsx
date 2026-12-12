@@ -10,7 +10,7 @@
  * - Responsive layout
  */
 
-import { type ReactElement, useCallback } from 'react';
+import { type ReactElement, useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { CodeEditor } from '@/components/editor/CodeEditor';
@@ -19,17 +19,7 @@ import { OutputWindow } from '@/components/editor/OutputWindow';
 import { RetroButton, RetroPanel } from '@/components/common';
 import { useInterpreter } from '@/hooks/useInterpreter';
 import { useEditorStore } from '@/stores/editorStore';
-
-// Default starter code for new users
-const DEFAULT_CODE = `program HelloWorld;
-{ Welcome to the Free Editor! }
-
-begin
-  WriteLn('Hello, World!');
-  WriteLn('Welcome to the Pascal Editor!');
-  WriteLn('Feel free to experiment with your own code.');
-end.
-`;
+import { getExampleById } from '@/data/examples';
 
 /**
  * EditorPage Component
@@ -47,6 +37,11 @@ function EditorPage(): ReactElement {
     // Local state for code (separate from tutorial editor store)
     const code = useEditorStore((state) => state.freeCode);
     const setFreeCode = useEditorStore((state) => state.setFreeCode);
+    const resetFreeCode = useEditorStore((state) => state.resetFreeCode);
+    const stashedCode = useEditorStore((state) => state.stashedCode);
+    const openedExampleId = useEditorStore((state) => state.openedExampleId);
+    const restoreStashedCode = useEditorStore((state) => state.restoreStashedCode);
+    const openedExample = openedExampleId ? getExampleById(openedExampleId) : undefined;
 
     // Interpreter state
     const {
@@ -67,6 +62,13 @@ function EditorPage(): ReactElement {
         setFreeCode(newCode);
     }, [setFreeCode]);
 
+    // "Beispiel ausführen" on the home page opens the example here and runs it once the interpreter is ready.
+    useEffect(() => {
+        if (interpreterReady && useEditorStore.getState().takePendingRun()) {
+            void runCodeString(useEditorStore.getState().freeCode);
+        }
+    }, [interpreterReady, runCodeString]);
+
     // Handle run button click
     const handleRun = useCallback(async () => {
         await runCodeString(code);
@@ -76,8 +78,8 @@ function EditorPage(): ReactElement {
     const handleReset = useCallback(() => {
         reset();
         clearOutput();
-        setFreeCode(DEFAULT_CODE);
-    }, [reset, clearOutput, setFreeCode]);
+        resetFreeCode();
+    }, [reset, clearOutput, resetFreeCode]);
 
     // Handle clear output
     const handleClearOutput = useCallback(() => {
@@ -88,13 +90,17 @@ function EditorPage(): ReactElement {
     const isRunning = status === 'running';
 
     // Get error message string for OutputWindow
-    const errorMessage = error?.message ?? null;
+    const errorMessage = error
+        ? error.messageKey
+            ? t(`errors:${error.messageKey}`, { ...error.params, defaultValue: error.message })
+            : error.message
+        : null;
 
     return (
         <main
             className="flex flex-col h-[calc(100vh-var(--header-height))] p-4 gap-4"
             role="main"
-            aria-label="Free Pascal Editor"
+            aria-label={t('editor.pageLabel')}
         >
             {/* Page Header */}
             <header className="flex-shrink-0">
@@ -102,8 +108,22 @@ function EditorPage(): ReactElement {
                     {t('editor.title', 'Free Editor')}
                 </h1>
                 <p className="text-sm text-[var(--color-text-muted)] mt-1">
-                    Write and run Pascal code freely
+                    {t('editor.subtitle')}
                 </p>
+                {(openedExample || stashedCode !== null) && (
+                    <div className="flex flex-wrap items-center gap-3 mt-2 text-sm text-[var(--color-text-muted)]">
+                        {openedExample && (
+                            <span role="status">
+                                {t('editor.exampleLoaded', { title: t(`levels:${openedExample.titleKey}`) })}
+                            </span>
+                        )}
+                        {stashedCode !== null && (
+                            <RetroButton variant="ghost" onClick={restoreStashedCode}>
+                                {t('editor.restoreCode')}
+                            </RetroButton>
+                        )}
+                    </div>
+                )}
             </header>
 
             {/* Editor and Output Container */}

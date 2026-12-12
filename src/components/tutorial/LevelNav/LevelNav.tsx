@@ -46,7 +46,7 @@ function LevelNav({
 
     // Render level cards
     const renderLevelCards = () => (
-        <nav aria-label="Tutorial levels">
+        <nav aria-label={t('tutorial.levels')}>
             <ul className="space-y-2" role="list">
                 {levels.map((level, index) => {
                     const levelProgress = progress[level.id];
