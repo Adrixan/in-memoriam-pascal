@@ -23,6 +23,7 @@ import { useTutorialStore } from '@/stores';
 import { useInterpreterStore } from '@/stores/interpreterStore';
 import { tutorialLevels, getLevelById } from '@/data/tutorials';
 import { SolutionValidator, type LevelValidationResult } from '@/services/validation';
+import { validationMessageKeys } from '@/services/validation/messageKeys';
 import ErrorAnalyzer, { type AnalyzedError } from '@/services/validation/ErrorAnalyzer';
 
 /**
@@ -51,8 +52,6 @@ function TutorialPage(): ReactElement {
         recordAttempt,
         saveCode,
         markCompleted,
-        updateProgress,
-        progress,
         revealedHints,
         hintPoints,
         revealHint,
@@ -185,20 +184,6 @@ function TutorialPage(): ReactElement {
         }
     }, [currentLevelId, currentLevel?.starterCode, setCode]);
 
-    // Handle hint reveal
-    const handleHintReveal = useCallback((hintLevel: number) => {
-        if (!currentLevel) return;
-
-        const currentProgress = progress[currentLevel.id];
-        const usedHints = currentProgress?.hintsUsed ?? [];
-
-        if (!usedHints.includes(hintLevel)) {
-            updateProgress(currentLevel.id, {
-                hintsUsed: [...usedHints, hintLevel],
-            });
-        }
-    }, [currentLevel, progress, updateProgress]);
-
     // Interactive mode state - when enabled, user can enter their own input
     const [interactiveMode, setInteractiveMode] = useState(false);
 
@@ -209,7 +194,7 @@ function TutorialPage(): ReactElement {
         setShowSuccess(false);
 
         // Show running indicator
-        setToast({ message: 'Running code...', type: 'info' });
+        setToast({ message: t('status.running'), type: 'info' });
         const executionId = ++executionCounterRef.current;
         // Run the code:
         // - If interactiveMode is true: use empty array (user enters input manually)
@@ -222,17 +207,17 @@ function TutorialPage(): ReactElement {
         if (executionCounterRef.current === executionId) {
             setToast(null);
         }
-    }, [runCodeString, currentLevel, interactiveMode, code, recordAttempt]);
+    }, [runCodeString, currentLevel, interactiveMode, code, recordAttempt, t]);
 
     // Save progress handler (Ctrl+S)
     const handleSaveProgress = useCallback(() => {
         if (currentLevelId && code) {
             saveCode(currentLevelId, code);
-            setToast({ message: 'Progress saved!', type: 'success' });
+            setToast({ message: t('tutorial.progressSaved'), type: 'success' });
             // Clear toast after 2 seconds
             setTimeout(() => setToast(null), 2000);
         }
-    }, [currentLevelId, code, saveCode]);
+    }, [currentLevelId, code, saveCode, t]);
 
     useEffect(() => {
         if (currentLevelId && loadedCodeLevel === currentLevelId) {
@@ -329,13 +314,13 @@ function TutorialPage(): ReactElement {
         <main
             className="min-h-screen overflow-x-hidden"
             role="main"
-            aria-label="Tutorial page"
+            aria-label={t('navigation.tutorial')}
         >
             <div className="flex flex-col lg:flex-row overflow-x-hidden">
                 {/* Sidebar - Desktop */}
                 <aside
                     className="hidden lg:block w-72 flex-shrink-0 p-4 border-r border-[var(--color-border)] bg-[var(--crt-surface)]"
-                    aria-label="Level navigation"
+                    aria-label={t('tutorial.levels')}
                 >
                     <LevelNav />
                 </aside>
@@ -353,7 +338,7 @@ function TutorialPage(): ReactElement {
                 <aside
                     className={`lg:hidden fixed top-0 left-0 h-full w-72 bg-[var(--crt-dark)] z-50 transform transition-transform duration-300 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
                         }`}
-                    aria-label="Level navigation"
+                    aria-label={t('tutorial.levels')}
                     aria-hidden={!isSidebarOpen}
                 >
                     <div className="p-4 h-full overflow-y-auto">
@@ -365,7 +350,7 @@ function TutorialPage(): ReactElement {
                                 type="button"
                                 onClick={closeSidebar}
                                 className="retro-btn px-2 py-1"
-                                aria-label="Close navigation"
+                                aria-label={t('tutorial.closeLevels')}
                             >
                                 ✕
                             </button>
@@ -381,7 +366,6 @@ function TutorialPage(): ReactElement {
                         type="button"
                         onClick={toggleSidebar}
                         className="lg:hidden retro-btn mb-4"
-                        aria-label="Open level navigation"
                         aria-expanded={isSidebarOpen}
                     >
                         <span className="flex items-center gap-2">
@@ -395,7 +379,7 @@ function TutorialPage(): ReactElement {
                         <div className="flex items-center gap-2 mb-2">
                             {currentLevelIndex >= 0 && (
                                 <span className="font-terminal text-sm text-[var(--color-text-muted)]">
-                                    LEVEL {String(currentLevelIndex + 1).padStart(2, '0')}
+                                    {t('tutorial.levelNumber', { number: String(currentLevelIndex + 1).padStart(2, '0') })}
                                 </span>
                             )}
                         </div>
@@ -449,8 +433,7 @@ function TutorialPage(): ReactElement {
                                 {t('validation.failed', 'Validation Failed')}
                             </h3>
                             <p className="font-terminal text-sm text-[var(--color-text-muted)]">
-                                {t(`errors:${validationResult.messageKey}`, {
-                                    defaultValue: SolutionValidator.getErrorMessage(validationResult),
+                                {t(validationMessageKeys(validationResult), {
                                     // runtimeError and missingKeyword interpolate these
                                     error: validationResult.details?.actual ?? '',
                                     keyword: validationResult.details?.expected ?? '',
@@ -534,7 +517,7 @@ function TutorialPage(): ReactElement {
                         {/* Right column: Output */}
                         <section
                             className="flex flex-col gap-4 order-3"
-                            aria-label="Output section"
+                            aria-label={t('editor.output')}
                         >
                             {/* Output header */}
                             <div className="flex items-center justify-between">
@@ -573,7 +556,7 @@ function TutorialPage(): ReactElement {
                                             ? 'bg-red-500'
                                          : status === 'waiting'
                                              ? 'bg-yellow-500'
-                                         : status === 'success'
+                                         : status === 'success' && validationResult?.success
                                                 ? 'bg-green-500'
                                                 : 'bg-gray-500'
                                         }`}
@@ -587,7 +570,9 @@ function TutorialPage(): ReactElement {
                                             : status === 'waiting'
                                                 ? t('status.waiting', 'Waiting for input...')
                                             : status === 'success'
-                                                ? t('status.success', 'Success')
+                                                ? validationResult?.success
+                                                    ? t('status.success', 'Success')
+                                                    : t('status.finished')
                                                 : t('status.idle', 'Ready')}
                                 </span>
                             </div>
@@ -596,13 +581,12 @@ function TutorialPage(): ReactElement {
 
                     {/* Tutorial content - Level Instructions */}
                     {currentLevel && (
-                        <section className="mt-8 order-4" aria-label="Tutorial content">
+                        <section className="mt-8 order-4" aria-label={t('tutorial.content')}>
+                            {/* Hints live in the hint system above the editor (one place, with points). */}
                             <LevelInstructions
                                 level={currentLevel}
                                 showExpectedOutput={true}
-                                showHints={true}
-                                onHintReveal={handleHintReveal}
-                                revealedHints={currentLevelRevealedHints}
+                                showHints={false}
                             />
                         </section>
                     )}
@@ -610,7 +594,7 @@ function TutorialPage(): ReactElement {
                     {/* Navigation buttons */}
                     <nav
                         className="mt-8 flex flex-col sm:flex-row gap-4 justify-between order-5"
-                        aria-label="Level navigation"
+                        aria-label={t('navigation.pager')}
                     >
                         {prevLevel ? (
                             <Link to={`/tutorial/${prevLevel.id}`}>

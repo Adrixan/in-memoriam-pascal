@@ -10,6 +10,7 @@
 
 import { type ReactElement } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 export interface LevelCardProps {
     /** Level ID (used in URL) */
@@ -37,6 +38,7 @@ function LevelCard({
     isLocked = false,
     basePath = '/tutorial',
 }: LevelCardProps): ReactElement {
+    const { t } = useTranslation('common');
     const cardClasses = [
         'retro-card',
         'p-4',
@@ -49,19 +51,19 @@ function LevelCard({
         .join(' ');
 
     const statusIcon = isCompleted ? (
-        <span className="text-[var(--color-primary)] terminal-glow" aria-label="Completed">
+        <span className="text-[var(--color-primary)] terminal-glow" role="img" aria-label={t('tutorial.levelCompleted')}>
             [✓]
         </span>
     ) : isLocked ? (
-        <span className="text-[var(--color-text-dim)]" aria-label="Locked">
+        <span className="text-[var(--color-text-dim)]" role="img" aria-label={t('tutorial.levelLocked')}>
             [-]
         </span>
     ) : isActive ? (
-        <span className="text-[var(--color-secondary)] terminal-glow-amber" aria-label="Current">
+        <span className="text-[var(--color-secondary)] terminal-glow-amber" role="img" aria-label={t('tutorial.levelCurrent')}>
             [▶]
         </span>
     ) : (
-        <span className="text-[var(--color-text-muted)]" aria-label="Not started">
+        <span className="text-[var(--color-text-muted)]" role="img" aria-label={t('tutorial.levelNotStarted')}>
             [ ]
         </span>
     );
@@ -77,7 +79,7 @@ function LevelCard({
                 {/* Level info */}
                 <div className="flex-grow min-w-0">
                     <div className="font-terminal text-sm text-[var(--color-text-muted)] mb-1">
-                        {`LEVEL ${number.toString().padStart(2, '0')}`}
+                        {t('tutorial.levelNumber', { number: number.toString().padStart(2, '0') })}
                     </div>
                     <div
                         className={`font-terminal text-lg truncate ${isActive

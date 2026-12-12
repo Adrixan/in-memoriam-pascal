@@ -11,7 +11,11 @@
         "about": "Über uns",
         "settings": "Einstellungen",
         "previous": "Vorherige Lektion",
-        "next": "Nächste Lektion"
+        "next": "Nächste Lektion",
+        "main": "Hauptnavigation",
+        "mobile": "Menü",
+        "footer": "Fußzeile",
+        "pager": "Vorherige und nächste Lektion"
     },
     "actions": {
         "run": "Ausführen",
@@ -31,7 +35,8 @@
         "error": "Fehler aufgetreten",
         "running": "Wird ausgeführt...",
         "waiting": "Warten auf Eingabe...",
-        "idle": "Bereit"
+        "idle": "Bereit",
+        "finished": "Programm beendet"
     },
     "editor": {
         "title": "Editor",
@@ -48,7 +53,14 @@
         "ariaLabel": "Pascal-Code-Editor",
         "loadingEditor": "Editor wird geladen...",
         "interactive": "Interaktiv",
-        "interactiveMode": "Eigene Eingabe statt der Testdaten verwenden"
+        "interactiveMode": "Eigene Eingabe statt der Testdaten verwenden",
+        "subtitle": "Schreibe eigenen Pascal-Code und führe ihn aus.",
+        "pageLabel": "Freier Pascal-Editor",
+        "outputContent": "Ausgabe des Programms",
+        "errorLabel": "Fehler:",
+        "errorMessage": "Fehlermeldung",
+        "exampleLoaded": "Beispiel geladen: {{title}}",
+        "restoreCode": "Meinen Code zurückholen"
     },
     "tutorial": {
         "levels": "Lektionen",
@@ -56,7 +68,15 @@
         "completed": "abgeschlossen",
         "objectives": "Lernziele",
         "hints": "Hinweise",
-        "hintsAvailable": "{{count}} Hinweise verfügbar"
+        "hintsAvailable": "{{count}} Hinweise verfügbar",
+        "levelNumber": "LEKTION {{number}}",
+        "closeLevels": "Lektionen schließen",
+        "content": "Anleitung",
+        "progressSaved": "Fortschritt gespeichert!",
+        "levelCompleted": "Abgeschlossen",
+        "levelLocked": "Gesperrt",
+        "levelCurrent": "Aktuell",
+        "levelNotStarted": "Nicht begonnen"
     },
     "home": {
         "startLearning": "Lernen starten",
@@ -149,5 +169,19 @@
         "levelComplete": "Lektion abgeschlossen!",
         "congratulations": "Gratuliere! Du hast diese Lektion abgeschlossen.",
         "failed": "Überprüfung fehlgeschlagen"
+    },
+    "errorPage": {
+        "title": "Etwas ist schiefgelaufen",
+        "description": "Bitte lade die Seite neu.",
+        "details": "Fehlerdetails"
+    },
+    "notFound": {
+        "title": "Seite nicht gefunden"
+    },
+    "examplesPage": {
+        "title": "Alle Beispiele",
+        "description": "Öffne ein Beispiel im Editor, führe es aus und ändere es.",
+        "openInEditor": "Im Editor öffnen",
+        "back": "Zur Startseite"
     }
 }

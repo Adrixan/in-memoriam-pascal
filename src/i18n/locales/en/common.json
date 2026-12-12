@@ -11,7 +11,11 @@
         "about": "About",
         "settings": "Settings",
         "previous": "Previous Lesson",
-        "next": "Next Lesson"
+        "next": "Next Lesson",
+        "main": "Main navigation",
+        "mobile": "Menu",
+        "footer": "Footer",
+        "pager": "Previous and next lesson"
     },
     "actions": {
         "run": "Run",
@@ -31,7 +35,8 @@
         "error": "An error occurred",
         "running": "Running...",
         "waiting": "Waiting for input...",
-        "idle": "Ready"
+        "idle": "Ready",
+        "finished": "Program finished"
     },
     "editor": {
         "title": "Editor",
@@ -48,7 +53,14 @@
         "ariaLabel": "Pascal code editor",
         "loadingEditor": "Loading editor...",
         "interactive": "Interactive",
-        "interactiveMode": "Enter your own input instead of using test data"
+        "interactiveMode": "Enter your own input instead of using test data",
+        "subtitle": "Write your own Pascal code and run it.",
+        "pageLabel": "Free Pascal editor",
+        "outputContent": "Program output",
+        "errorLabel": "Error:",
+        "errorMessage": "Error message",
+        "exampleLoaded": "Example loaded: {{title}}",
+        "restoreCode": "Restore my code"
     },
     "tutorial": {
         "levels": "Lessons",
@@ -56,7 +68,15 @@
         "completed": "completed",
         "objectives": "Learning Objectives",
         "hints": "Hints",
-        "hintsAvailable": "{{count}} hints available"
+        "hintsAvailable": "{{count}} hints available",
+        "levelNumber": "LESSON {{number}}",
+        "closeLevels": "Close lessons",
+        "content": "Instructions",
+        "progressSaved": "Progress saved!",
+        "levelCompleted": "Completed",
+        "levelLocked": "Locked",
+        "levelCurrent": "Current",
+        "levelNotStarted": "Not started"
     },
     "home": {
         "startLearning": "Start Learning",
@@ -149,5 +169,19 @@
         "levelComplete": "Level complete!",
         "congratulations": "Congratulations! You have completed this level.",
         "failed": "Validation failed"
+    },
+    "errorPage": {
+        "title": "Something went wrong",
+        "description": "Please reload the page.",
+        "details": "Error details"
+    },
+    "notFound": {
+        "title": "Page not found"
+    },
+    "examplesPage": {
+        "title": "All examples",
+        "description": "Open an example in the editor, run it and change it.",
+        "openInEditor": "Open in editor",
+        "back": "Back to home"
     }
 }

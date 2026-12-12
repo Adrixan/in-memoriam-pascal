@@ -246,6 +246,70 @@
         "ifElse": {
             "title": "If-Else Statement",
             "description": "Shows branching with if-then-else."
+        },
+        "caseStatement": {
+            "title": "Case Statement",
+            "description": "Branch into several cases with case, including ranges."
+        },
+        "forLoop": {
+            "title": "For Loop",
+            "description": "Count up and down with a for loop."
+        },
+        "whileLoop": {
+            "title": "While Loop",
+            "description": "Repeat statements while a condition holds."
+        },
+        "repeatUntil": {
+            "title": "Repeat-Until Loop",
+            "description": "The loop runs at least once before the condition is checked."
+        },
+        "simpleProcedure": {
+            "title": "Simple Procedure",
+            "description": "Define a procedure and call it."
+        },
+        "procedureWithParams": {
+            "title": "Procedure with Parameters",
+            "description": "Pass values to a procedure and use local variables."
+        },
+        "functionBasics": {
+            "title": "Function Basics",
+            "description": "Write functions that return a value."
+        },
+        "recursiveFunction": {
+            "title": "Recursive Function",
+            "description": "Compute the factorial with a function that calls itself."
+        },
+        "varParameter": {
+            "title": "Variable Parameters (VAR)",
+            "description": "With VAR parameters a procedure changes the variables passed to it."
+        },
+        "arrayBasics": {
+            "title": "Array Basics",
+            "description": "Declare an array and access its elements."
+        },
+        "arrayOfRecords": {
+            "title": "Array of Records",
+            "description": "Store several records in an array."
+        },
+        "stringBasics": {
+            "title": "String Basics",
+            "description": "Basic work with strings."
+        },
+        "stringManipulation": {
+            "title": "String Manipulation",
+            "description": "Split, join and search strings."
+        },
+        "linearSearch": {
+            "title": "Linear Search",
+            "description": "Find an element by walking through the array from the start."
+        },
+        "binarySearch": {
+            "title": "Binary Search",
+            "description": "Find an element in a sorted array by halving the range."
+        },
+        "selectionSort": {
+            "title": "Selection Sort",
+            "description": "Sort an array by moving the smallest element to the front each time."
         }
     }
 }

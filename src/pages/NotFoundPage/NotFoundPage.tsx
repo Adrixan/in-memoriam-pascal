@@ -14,7 +14,7 @@ function NotFoundPage() {
                 404
             </h1>
             <p className="text-xl text-[var(--color-text-muted)] mb-8">
-                Page not found
+                {t('notFound.title')}
             </p>
             <Link
                 to="/"

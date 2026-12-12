@@ -34,7 +34,7 @@ function Header(): ReactElement {
             role="banner"
         >
             <div className="container mx-auto px-4">
-                <div className="flex items-center justify-between h-16">
+                <div className="flex items-center justify-between gap-3 h-16">
                     {/* Logo */}
                     <Link
                         to="/"
@@ -59,7 +59,7 @@ function Header(): ReactElement {
                     {/* Desktop Navigation */}
                     <nav
                         className="hidden md:flex items-center gap-1"
-                        aria-label="Main navigation"
+                        aria-label={t('navigation.main')}
                     >
                         <Link
                             to="/"
@@ -91,7 +91,7 @@ function Header(): ReactElement {
                         onClick={toggleMobileMenu}
                         aria-expanded={isMobileMenuOpen}
                         aria-controls="mobile-menu"
-                        aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+                        aria-label={isMobileMenuOpen ? t('accessibility.closeMenu') : t('accessibility.openMenu')}
                     >
                         {/* Hamburger icon */}
                         <span className="flex flex-col gap-1" aria-hidden="true">
@@ -116,7 +116,7 @@ function Header(): ReactElement {
                     id="mobile-menu"
                     className={`md:hidden overflow-hidden transition-all duration-300 ${isMobileMenuOpen ? 'max-h-48 pb-4' : 'max-h-0'
                         }`}
-                    aria-label="Mobile navigation"
+                    aria-label={t('navigation.mobile')}
                     aria-hidden={!isMobileMenuOpen}
                 >
                     <div className="flex flex-col gap-2 pt-2 border-t border-[var(--color-border)]">

@@ -40,4 +40,27 @@ describe('editorStore', () => {
         });
         expect(useEditorStore.getState().freeCode).toBe(DEFAULT_FREE_CODE);
     });
+
+    it('stashes the user program when an example replaces it and restores it', () => {
+        act(() => {
+            useEditorStore.setState({ stashedCode: null });
+            useEditorStore.getState().setFreeCode('program Mine; begin end.');
+            useEditorStore.getState().openExample('ex', 'program Example; begin end.', true, true);
+        });
+        expect(useEditorStore.getState().freeCode).toBe('program Example; begin end.');
+        expect(useEditorStore.getState().stashedCode).toBe('program Mine; begin end.');
+        expect(useEditorStore.getState().openedExampleId).toBe('ex');
+        expect(useEditorStore.getState().takePendingRun()).toBe(true);
+        expect(useEditorStore.getState().takePendingRun()).toBe(false);
+        act(() => {
+            useEditorStore.getState().openExample('other', 'program Other; begin end.', false, false);
+        });
+        expect(useEditorStore.getState().stashedCode).toBe('program Mine; begin end.');
+        act(() => {
+            useEditorStore.getState().restoreStashedCode();
+        });
+        expect(useEditorStore.getState().freeCode).toBe('program Mine; begin end.');
+        expect(useEditorStore.getState().stashedCode).toBeNull();
+        expect(useEditorStore.getState().openedExampleId).toBeNull();
+    });
 });

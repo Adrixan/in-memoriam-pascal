@@ -55,11 +55,11 @@ function Layout({ children }: LayoutProps): ReactElement {
                         </p>
 
                         {/* Links */}
-                        <nav aria-label="Footer navigation">
+                        <nav aria-label={t('navigation.footer')}>
                             <ul className="flex items-center gap-4">
                                 <li>
                                     <a
-                                        href="https://github.com"
+                                        href="https://github.com/Adrixan/in-memoriam-pascal"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="font-terminal text-sm text-[var(--color-text-muted)] hover:text-[var(--color-primary)] transition-colors"
