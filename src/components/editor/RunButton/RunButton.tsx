@@ -75,7 +75,7 @@ export function RunButton({
                 bg-[var(--color-surface)]
                 text-[var(--retro-green)]
                 rounded
-                transition-all duration-200
+                transition-colors duration-200
                 hover:bg-[var(--retro-green)] hover:text-[var(--color-surface)]
                 disabled:opacity-50 disabled:cursor-not-allowed
                 focus:outline-none focus:ring-2 focus:ring-[var(--retro-green)] focus:ring-offset-2

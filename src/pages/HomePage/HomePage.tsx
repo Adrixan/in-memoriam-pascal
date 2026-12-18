@@ -33,8 +33,11 @@ function TypingEffect({ text, speed = 50, className = '' }: TypingEffectProps): 
 }
 
 function TypingAnimation({ text, speed, className }: Required<TypingEffectProps>): ReactElement {
-    // One step per tick: steps 1..length reveal characters, the step after that ends the animation
-    const [step, setStep] = useState(0);
+    // One step per tick: steps 1..length reveal characters, the step after that ends the animation.
+    // With reduced motion the whole text is there from the first paint.
+    const [step, setStep] = useState(() =>
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches ? text.length + 1 : 0
+    );
     const isComplete = step > text.length;
     const displayedText = text.slice(0, step);
 
@@ -48,7 +51,7 @@ function TypingAnimation({ text, speed, className }: Required<TypingEffectProps>
         <span className={className}>
             {displayedText}
             {!isComplete && (
-                <span className="cursor-blink" aria-hidden="true">_</span>
+                <span aria-hidden="true">_</span>
             )}
         </span>
     );
@@ -122,14 +125,6 @@ function HomePage(): ReactElement {
 
                 <div className="container mx-auto px-4 relative z-10">
                     <div className="max-w-4xl mx-auto text-center">
-                        {/* Terminal prompt */}
-                        <div
-                            className="font-terminal text-[var(--color-primary)] text-xl mb-4 terminal-glow"
-                            aria-hidden="true"
-                        >
-                            C:\TURBO\PASCAL{'>'}
-                        </div>
-
                         {/* Main title with typing effect */}
                         <h1
                             id="hero-title"
@@ -158,10 +153,7 @@ function HomePage(): ReactElement {
                         {/* CTA Buttons */}
                         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center animate-slide-up">
                             <Link to="/tutorial/hello-world">
-                                <RetroButton
-                                    variant="primary"
-                                    icon={<span aria-hidden="true">▶</span>}
-                                >
+                                <RetroButton variant="primary">
                                     {t('home.startLearning', 'Start Learning')}
                                 </RetroButton>
                             </Link>
@@ -253,38 +245,38 @@ function HomePage(): ReactElement {
                             {t('home.examples.description', 'Explore ready-to-run Pascal code examples')}
                         </p>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <ul className="list-none mb-8 p-0 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
                             {featuredExamples.map((example) => (
-                                <RetroPanel
+                                <li
                                     key={example.id}
-                                    variant="default"
-                                    hoverGlow
-                                    className="p-4"
+                                    className="py-6 grid gap-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-8"
                                 >
-                                    <h3 className="font-pixel text-sm text-[var(--color-primary)] mb-2">
-                                        {t(`levels:${example.titleKey}`)}
-                                    </h3>
-                                    <p className="font-terminal text-sm text-[var(--color-text-muted)] mb-4">
-                                        {t(`levels:${example.descriptionKey}`)}
-                                    </p>
-                                    <pre className="font-mono text-xs text-[var(--color-secondary)] bg-[var(--crt-black)] p-3 rounded overflow-x-auto max-h-32">
+                                    <div className="flex flex-col items-start gap-2">
+                                        <h3 className="font-pixel text-sm text-[var(--color-primary)]">
+                                            {t(`levels:${example.titleKey}`)}
+                                        </h3>
+                                        <p className="font-terminal text-lg text-[var(--color-text-muted)]">
+                                            {t(`levels:${example.descriptionKey}`)}
+                                        </p>
+                                        <div className="flex flex-wrap items-center gap-2">
+                                            <span className="inline-block px-2 py-1 text-xs font-terminal text-[var(--color-text-muted)] border border-[var(--color-primary)] rounded">
+                                                {t(`home.examples.categories.${example.category}`, example.category)}
+                                            </span>
+                                            <RetroButton
+                                                variant="outline"
+                                                onClick={() => handleRunExample(example)}
+                                                className="text-sm py-1 px-3"
+                                            >
+                                                {t('home.examples.runExample', 'Run')}
+                                            </RetroButton>
+                                        </div>
+                                    </div>
+                                    <pre className="self-start font-mono text-xs text-[var(--color-secondary)] bg-[var(--crt-surface)] p-3 rounded whitespace-pre-wrap">
                                         <code>{example.code.split('\n').slice(0, 5).join('\n')}{example.code.split('\n').length > 5 ? '\n...' : ''}</code>
                                     </pre>
-                                    <div className="mt-4">
-                                        <span className="inline-block px-2 py-1 text-xs font-terminal text-[var(--color-text-muted)] border border-[var(--color-primary)] rounded mr-2">
-                                            {t(`home.examples.categories.${example.category}`, example.category)}
-                                        </span>
-                                        <RetroButton
-                                            variant="outline"
-                                            onClick={() => handleRunExample(example)}
-                                            className="text-sm py-1 px-3"
-                                        >
-                                            {t('home.examples.runExample', 'Run')}
-                                        </RetroButton>
-                                    </div>
-                                </RetroPanel>
+                                </li>
                             ))}
-                        </div>
+                        </ul>
 
                         <div className="text-center">
                             <Link to="/examples">
@@ -318,7 +310,7 @@ function HomePage(): ReactElement {
                                     {t('home.about.tribute')}
                                 </p>
                                 <p className="text-[var(--color-primary)]">
-                                    {'}'} <span className="cursor-blink">_</span>
+                                    {'}'} _
                                 </p>
                             </div>
                         </RetroPanel>
@@ -341,14 +333,11 @@ function HomePage(): ReactElement {
                     <p className="font-terminal text-xl text-[var(--color-text-muted)] mb-8 max-w-2xl mx-auto">
                         {t(
                             'home.cta.description',
-                            'Lesson 1 starts with your first program.'
+                            'Lesson 1 starts with your first program'
                         )}
                     </p>
                     <Link to="/tutorial/hello-world">
-                        <RetroButton
-                            variant="primary"
-                            icon={<span aria-hidden="true">→</span>}
-                        >
+                        <RetroButton variant="primary">
                             {t('home.cta.button', 'Start Tutorial')}
                         </RetroButton>
                     </Link>

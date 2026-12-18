@@ -114,7 +114,7 @@ function Header(): ReactElement {
                 {/* Mobile Navigation */}
                 <nav
                     id="mobile-menu"
-                    className={`md:hidden overflow-hidden transition-all duration-300 ${isMobileMenuOpen ? 'max-h-48 pb-4' : 'max-h-0'
+                    className={`md:hidden overflow-hidden ${isMobileMenuOpen ? 'max-h-48 pb-4' : 'max-h-0'
                         }`}
                     aria-label={t('navigation.mobile')}
                     aria-hidden={!isMobileMenuOpen}

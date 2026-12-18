@@ -26,6 +26,15 @@ import { SolutionValidator, type LevelValidationResult } from '@/services/valida
 import { validationMessageKeys } from '@/services/validation/messageKeys';
 import ErrorAnalyzer, { type AnalyzedError } from '@/services/validation/ErrorAnalyzer';
 
+/** Direction mark of the lesson pager */
+function ArrowIcon({ direction }: { direction: 'left' | 'right' }): ReactElement {
+    return (
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path d={direction === 'left' ? 'M14 8H3M7 4 3 8l4 4' : 'M2 8h11M9 4l4 4-4 4'} />
+        </svg>
+    );
+}
+
 /**
  * TutorialPage Component
  *
@@ -598,7 +607,7 @@ function TutorialPage(): ReactElement {
                     >
                         {prevLevel ? (
                             <Link to={`/tutorial/${prevLevel.id}`}>
-                                <RetroButton variant="outline" icon={<span aria-hidden="true">←</span>}>
+                                <RetroButton variant="outline" icon={<ArrowIcon direction="left" />}>
                                     {t('navigation.previous', 'Previous Level')}
                                 </RetroButton>
                             </Link>
@@ -610,7 +619,7 @@ function TutorialPage(): ReactElement {
                             <Link to={`/tutorial/${nextLevel.id}`}>
                                 <RetroButton
                                     variant="primary"
-                                    iconAfter={<span aria-hidden="true">→</span>}
+                                    iconAfter={<ArrowIcon direction="right" />}
                                 >
                                     {t('navigation.next', 'Next Level')}
                                 </RetroButton>

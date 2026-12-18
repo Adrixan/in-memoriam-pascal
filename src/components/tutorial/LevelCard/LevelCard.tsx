@@ -43,7 +43,7 @@ function LevelCard({
         'retro-card',
         'p-4',
         'cursor-pointer',
-        'transition-all',
+        'transition-[opacity,transform,border-color]',
         isActive && 'retro-card-active',
         isLocked && 'opacity-50 cursor-not-allowed',
     ]
