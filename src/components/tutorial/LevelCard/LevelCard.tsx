@@ -43,7 +43,7 @@ function LevelCard({
         'retro-card',
         'p-4',
         'cursor-pointer',
-        'transition-all',
+        'transition-[opacity,transform,border-color]',
         isActive && 'retro-card-active',
         isLocked && 'opacity-50 cursor-not-allowed',
     ]
@@ -93,7 +93,7 @@ function LevelCard({
 
                 {/* Arrow indicator */}
                 {!isLocked && (
-                    <div className="flex-shrink-0 font-terminal text-[var(--color-primary)]">
+                    <div className="flex-shrink-0 font-terminal text-[var(--color-primary)]" aria-hidden="true">
                         {'>'}
                     </div>
                 )}
@@ -113,7 +113,6 @@ function LevelCard({
         <Link
             to={`${basePath}/${id}`}
             aria-current={isActive ? 'step' : undefined}
-            aria-label={`Level ${number}: ${titleKey}${isCompleted ? ' (Completed)' : ''}`}
         >
             {content}
         </Link>

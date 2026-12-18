@@ -341,8 +341,6 @@ body {
         padding: var(--spacing-sm) var(--spacing-md);
         font-family: var(--font-terminal);
         font-size: var(--text-lg);
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
         border: 2px solid var(--color-primary);
         background: transparent;
         color: var(--color-primary);
@@ -581,24 +579,6 @@ body {
 /* ============================================
    ANIMATIONS
    ============================================ */
-
-/* Typing cursor animation */
-@keyframes blink-cursor {
-
-    0%,
-    50% {
-        opacity: 1;
-    }
-
-    51%,
-    100% {
-        opacity: 0;
-    }
-}
-
-.cursor-blink {
-    animation: blink-cursor 1s step-end infinite;
-}
 
 /* Pulse glow animation */
 @keyframes pulse-glow {
