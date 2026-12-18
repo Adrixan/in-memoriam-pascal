@@ -348,7 +348,7 @@ function TutorialPage(): ReactElement {
                     className={`lg:hidden fixed top-0 left-0 h-full w-72 bg-[var(--crt-dark)] z-50 transform transition-transform duration-300 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
                         }`}
                     aria-label={t('tutorial.levels')}
-                    aria-hidden={!isSidebarOpen}
+                    inert={!isSidebarOpen}
                 >
                     <div className="p-4 h-full overflow-y-auto">
                         <div className="flex justify-between items-center mb-4">

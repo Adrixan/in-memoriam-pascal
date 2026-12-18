@@ -98,7 +98,7 @@ function LevelNav({
                     id="level-nav-content"
                     className={`overflow-hidden transition-[opacity,transform,border-color] duration-300 ${isCollapsed ? 'max-h-0 opacity-0' : 'max-h-[2000px] opacity-100'
                         }`}
-                    aria-hidden={isCollapsed}
+                    inert={isCollapsed}
                 >
                     {/* Progress */}
                     <div className="mb-4">

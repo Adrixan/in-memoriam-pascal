@@ -93,7 +93,7 @@ function LevelCard({
 
                 {/* Arrow indicator */}
                 {!isLocked && (
-                    <div className="flex-shrink-0 font-terminal text-[var(--color-primary)]">
+                    <div className="flex-shrink-0 font-terminal text-[var(--color-primary)]" aria-hidden="true">
                         {'>'}
                     </div>
                 )}
@@ -113,7 +113,6 @@ function LevelCard({
         <Link
             to={`${basePath}/${id}`}
             aria-current={isActive ? 'step' : undefined}
-            aria-label={`Level ${number}: ${titleKey}${isCompleted ? ' (Completed)' : ''}`}
         >
             {content}
         </Link>

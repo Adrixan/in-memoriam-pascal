@@ -117,7 +117,7 @@ function Header(): ReactElement {
                     className={`md:hidden overflow-hidden ${isMobileMenuOpen ? 'max-h-48 pb-4' : 'max-h-0'
                         }`}
                     aria-label={t('navigation.mobile')}
-                    aria-hidden={!isMobileMenuOpen}
+                    inert={!isMobileMenuOpen}
                 >
                     <div className="flex flex-col gap-2 pt-2 border-t border-[var(--color-border)]">
                         <Link
