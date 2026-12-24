@@ -7,4 +7,4 @@ Follow-ups from the TypeScript 7 and Oxlint upgrade (merge `c8251f0`, 2026-11-29
 - [ ] CI cosmetics: the Lint job step in `.github/workflows/ci.yml` is still named "Run ESLint"; rename to "Run Oxlint".
 
 Proposal from the weekly security update (2026-12-05):
-- [ ] Audit exception deepmerge GHSA-gcqx-w48m-w2h4: the advisory was withdrawn upstream on 2026-11-16 (OSV `withdrawn`), so neither `npm audit` nor osv-scanner reports it any more while deepmerge 4.3.1 is still installed. Peter's call: remove the entry from `audit-exceptions.json` (the gate stays green either way).
+- [x] Audit exception deepmerge GHSA-gcqx-w48m-w2h4 removed from `audit-exceptions.json` (now `[]`) on 2026-12-24 by Code on Peter's delegation (the advisory was withdrawn upstream on 2026-11-16). `npm run audit`, `npm audit` (0 vulnerabilities) and osv-scanner (no issues) are green.
