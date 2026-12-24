@@ -1,5 +1,8 @@
 # Session handoff: dependency security and sharp responsive UI
 
+## 2026-12-24 exception removed (Code on Peter's delegation)
+- `audit-exceptions.json` is now `[]` (withdrawn deepmerge GHSA-gcqx-w48m-w2h4 removed; README line updated). `npm run audit`, `npm audit` (0 vulnerabilities) and osv-scanner (no issues, 636 packages) green; no dependency change.
+
 ## 2026-12-05 weekly security update (rc code session from repo-security-scanner)
 - cross-spawn 7.0.6 -> 7.1.2 (`npm update`, in range of eslint `^7.0.6`; GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f) and minimatch 11.0.9 -> 11.0.10 (override minimum `^11.0.3` -> `^11.0.10`; GHSA-3924-r96c-gp9w). Both dev/build-time only; the shipped bundle is unchanged.
 - Commit `443bbaf`, merge `8cc6002` on `main`, pushed; CI (incl. E2E) and "Notify Lernspiele site" green. Local gates: `npm ci`, typecheck, lint, type-aware Oxlint, 130 unit tests, build, `npm run audit`, `npm audit` 0, osv-scanner clean, E2E 60/60 at load 5.6.

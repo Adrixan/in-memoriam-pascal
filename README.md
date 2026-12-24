@@ -97,7 +97,7 @@ npm run test:e2e:ui
 npm run audit
 ```
 
-Accepted audit exception: GHSA-gcqx-w48m-w2h4 (deepmerge prototype poisoning, no fixed release, build time only via vite-plugin-pwa > workbox-build), see `audit-exceptions.json`.
+`audit-exceptions.json` is empty: the deepmerge exception (GHSA-gcqx-w48m-w2h4) was removed on 2026-12-24 after the advisory was withdrawn upstream (2026-11-16).
 
 ## Project Structure
 
